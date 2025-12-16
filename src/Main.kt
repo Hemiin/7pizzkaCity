@@ -9,14 +9,19 @@ fun main() {
         215.0, 250.5,
         180.5, 240.0
     )
+    val pizzaRyazan = PizzaRyazan(
+        205.0, 230.5,
+        150.5, 210.0
+    )
     var currentPizzaCity: PizzaCity
 
     while (true) {
         println("Добрый день! Выберите город")
-        println("1. Москва\n2. Санкт-Петербург\n")
+        println("1. Москва\n2. Санкт-Петербург\n3. Рязань\n0. Завершить программу\n")
         currentPizzaCity = when (readln()) {
             "1" -> pizzaMoscow
             "2" -> pizzaPeter
+            "3" -> pizzaRyazan
             "0" -> break
             else -> {
                 println("ERROR")
@@ -33,22 +38,22 @@ fun main() {
 private fun selectPizza(currentPizzaCity: PizzaCity) {
     when (readln()) {
         "1" -> {
-            currentPizzaCity.neapolitanPizzaCount
+            currentPizzaCity.neapolitanPizzaSale()
             selectAddservice(currentPizzaCity)
         }
 
         "2" -> {
-            currentPizzaCity.romanPizzaCount
+            currentPizzaCity.romanPizzaSale()
             selectAddservice(currentPizzaCity)
         }
 
         "3" -> {
-            currentPizzaCity.sicilianPizzaCount
+            currentPizzaCity.sicilianPizzaSale()
             selectAddservice(currentPizzaCity)
         }
 
         "4" -> {
-            currentPizzaCity.tyroleanPizzaCount
+            currentPizzaCity.tyroleanPizzaSale()
             selectAddservice(currentPizzaCity)
         }
 
@@ -62,7 +67,12 @@ private fun selectPizza(currentPizzaCity: PizzaCity) {
 
 fun selectAddservice(currentPizzaCity: PizzaCity) {
     when (currentPizzaCity) {
-        is CheckPhoto -> currentPizzaCity.showCheckPhoto()
-        is Drink -> currentPizzaCity.drinkSale()
+        is PizzaMoscow -> currentPizzaCity.showCheckPhoto()
+        is PizzaPeter -> currentPizzaCity.drinkSale()
+        is PizzaRyazan -> {
+            currentPizzaCity.showCheckPhoto()
+            currentPizzaCity.drinkSale()
+            currentPizzaCity.sauceSale()
+        }
     }
 }
